@@ -7,11 +7,20 @@
 SDUI(Server-Driven UI) 방식을 학습하기 위한 날씨 기반 서비스 스터디 프로젝트
 
 ## 기술 스택
-- Java 25
-<!-- 프레임워크, 빌드 도구, 테스트·DB 등은 정해지면 추가 -->
+- Java 21
+- Spring Boot 4.2.0 (Web MVC, Data JPA, Validation)
+- Gradle 9.9.3 (Gradle Wrapper)
+- Lombok
+- 테스트: JUnit 5 (JUnit Platform)
+<!-- DB는 정해지면 추가 -->
 
 ## 빌드 & 실행
-<!-- 빌드 도구를 정한 뒤 빌드·실행·테스트 명령을 추가 -->
+```bash
+./gradlew build       # 빌드
+./gradlew bootRun     # 로컬 실행
+./gradlew test        # 테스트
+./gradlew clean build # 클린 빌드
+```
 
 ## 컨벤션 문서
 | 작업 | 문서 |
