@@ -1,9 +1,8 @@
 # 브랜치 컨벤션
 
 ## 브랜치 전략
-- `main`: 운영 배포 브랜치. main에 머지될 때마다 운영에 릴리즈된다
-- `develop`: 개발 통합 브랜치. 모든 작업 브랜치의 PR base
-- 작업 브랜치: 이슈 하나당 하나씩 develop에서 생성한다
+- `main`: 기본 브랜치. 모든 작업 브랜치의 PR base
+- 작업 브랜치: 이슈 하나당 하나씩 main에서 생성한다
 
 ## 브랜치 이름 형식
 ```
@@ -22,23 +21,18 @@
 - 이슈 하나당 브랜치 하나
 
 ## 브랜치 생성
-항상 최신 develop에서 만든다.
+항상 최신 main에서 만든다.
 ```bash
-git checkout develop
-git pull origin develop
+git checkout main
+git pull origin main
 git checkout -b {작업단위}/{이슈번호}-{description}
 ```
-
-## Hotfix
-운영 긴급 수정은 main에서 만든다.
-- 이름: `hotfix/{이슈번호}-{description}`
-- 수정 후 `main`과 `develop` 둘 다에 머지한다
 
 ## 머지 후 정리
 머지된 브랜치는 로컬과 원격 모두 삭제한다.
 ```bash
-git checkout develop
-git pull origin develop
+git checkout main
+git pull origin main
 git branch -d {브랜치명}
 git push origin --delete {브랜치명}   # GitHub에서 자동 삭제를 켜두었기 때문에 생략한다
 ```
